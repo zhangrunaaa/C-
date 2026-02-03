@@ -1,0 +1,22 @@
+#include<stdio.h>
+#include<stdlib.h>
+// static关键字是对静态变量的修饰，在fun函数中，所有的变量都是在栈中的，但是在static关键字的修饰下
+// count 所占有的地址不会随着fun函数调用解释而清空，会在第一次进行调用的时候进行记录。实现每次调用函数，就进行自增的效果
+int  fun(void)
+{
+	//int count = 0;
+	static int count;
+	count++;
+	printf("现在count的值为%d\n", count);
+	printf("现在count变量的地址为%p\n", &count);
+	return count;
+ }
+const static int num1;
+int main()
+{
+	fun(); // 这里通过函数的调用可得到，静态变量即便是没有初始化，自动分配为0；
+	//fun();
+	//fun();
+	printf("此时num1的数值为%d\n", num1);
+	return 0;
+}
