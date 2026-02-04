@@ -1,0 +1,37 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+void  fun(void)
+{
+	printf("Hello World\n");
+}
+
+int* add(int* p)
+{
+	return p;
+}
+
+int main()
+{
+	int* p;
+	p = (int* )100;
+	printf("此时p的地址为%p\n", p); // xx的指针，默认为某某变量的地址，指针变量：是存储地址类型的变量
+	//printf("此时p中的数值为%d\n", *p);
+	int* test = (int*)malloc(sizeof(int));
+	printf("没有释放之前此时test的地址为%p\n", test);
+	free(test);
+	test = NULL;
+	printf("释放之后此时test的地址为%p\n", test);
+	
+	int a = 0x01; // 从右往左边进行放置，1先打印为低端
+	int* p1 = &a;
+	printf("p1[0]的地址为%p\n", p1[0]);
+	printf("p1[1]的地址为%p\n", p1[1]);
+	printf("p1[2]的地址为%p\n", p1[2]);
+	printf("p1[3]的地址为%p\n", p1[3]);
+	void(*fun1)(void) = &fun; // 函数的指针
+	int i = 5;
+	int* temp = add(&i); // 指针函数： 返回值为指针的函数！
+	//printf("此时该地址中存放的为%d\n", *test);
+	return 0;
+}
